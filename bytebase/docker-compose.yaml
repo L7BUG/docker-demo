@@ -3,7 +3,7 @@ services:
         image: bytebase/bytebase:latest
         container_name: bytebase
         ports:
-            - "28080:8080"
+            - "18080:8080"
         volumes:
             - bytebase:/var/opt/bytebase
         restart: unless-stopped
