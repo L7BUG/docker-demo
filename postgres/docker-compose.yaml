@@ -1,4 +1,3 @@
-version: '3.8'
 services:
     dev-postgres-0:
         image: postgres:18
