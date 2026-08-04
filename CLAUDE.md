@@ -24,16 +24,16 @@ docker compose -f mysql/docker-compose.yml down
 
 | 分组 | 目录 |
 |---|---|
-| 存储 | `mysql` `redis` |
-| 注册中心/配置 | `nacos` `nacos-standalone-mysql` `dev/consul` `dev/nacos` |
-| 消息/搜索 | `dev/pulsar` |
-| 开发环境 | `dev/`（bytebase、consul、nacos、postgres、pulsar、redis） |
+| 注册中心/配置 | `nacos`（v2.5.1 + MySQL）`consul` |
+| 消息/搜索 | `pulsar` |
+| 存储 | `mysql` `redis`（8-alpine）`postgres` |
 | 工具服务 | `alist` `bilibili-tool-pro` `bytebase` `rustfs` `sakura` `sonovel` |
 
 ## 约定与注意事项
 
 - **数据卷不入库**：`.*-data/`、`.*-logs/` 目录已被 `.gitignore` 忽略（如 `mysql/.mysql-data`），为本地持久化数据
-- **端口映射各异**：多数服务映射到主机非标准端口以避免冲突（如 `mysql` 为 `3306:3306`），具体以各 compose 文件为准
-- **镜像源**：部分镜像来自阿里云镜像仓库（`registry.cn-shenzhen.aliyuncs.com/public-image-l/...`），首次拉取需网络可达
-- **本地构建较少**：仅 `dev/nacos/image/mysql/8/Dockerfile` 一处含本地构建（nacos 用 mysql 8 镜像），需构建时用 `docker compose build`
+- **端口映射各异**：多数服务映射到主机非标准端口以避免冲突（如 `mysql` 为 `3306:3306`、`nacos` 为 `18848`/`19848`），具体以各 compose 文件为准
+- **共享网络**：`consul`、`nacos`、`postgres`、`redis` 引用外部网络 `dev-network`（服务间可互相发现），首次启动前需 `docker network create dev-network`
+- **镜像源**：部分镜像来自阿里云镜像仓库（`registry.cn-shenzhen.aliyuncs.com/...`），首次拉取需网络可达
+- **本地构建较少**：仅 `nacos/image/mysql/8/Dockerfile` 一处含本地构建（nacos 用 mysql 8 镜像），需构建时用 `docker compose build`
 - **健康检查**：部分服务（如 one-coupon）配置了 `healthcheck`，可用 `docker compose ps` 观察就绪状态
