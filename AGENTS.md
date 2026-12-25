@@ -27,7 +27,7 @@ docker compose -f mysql/docker-compose.yml down
 | 注册中心/配置 | `nacos`（v2.5.1 + MySQL）`consul` |
 | 消息/搜索 | `pulsar` |
 | 存储 | `mysql` `redis`（8-alpine）`postgres` |
-| 工具服务 | `alist` `bilibili-tool-pro` `bytebase` `rustfs` `sakura` `sonovel` |
+| 工具服务 | `alist` `bilibili-tool-pro` `bytebase` `hermes-agent` `rustfs` `sakura` `sonovel` |
 
 ## 约定与注意事项
 

@@ -1,0 +1,22 @@
+services:
+    hermes:
+        image: nousresearch/hermes-agent:latest
+        container_name: hermes
+        restart: unless-stopped
+        # 首次使用先执行初始化向导（配置 API Key、聊天平台等）：
+        # docker compose -f hermes-agent/docker-compose.yaml run --rm hermes setup
+        command: ["gateway", "run"]
+        ports:
+            - "8642:8642"    # Gateway API / 健康检查（需启用下方 API_SERVER_* 才对外提供 API）
+            # - "127.0.0.1:9120:9120"    # Webapp（需在 config.yaml 中启用 webapp）
+        volumes:
+            - ./.hermes-data:/opt/data
+        environment:
+            # 与宿主机当前用户保持一致，避免挂载目录内文件出现权限问题
+            - HERMES_UID=${HERMES_UID:-1000}
+            - HERMES_GID=${HERMES_GID:-1000}
+            - TZ=Asia/Shanghai
+            # 暴露 OpenAI 兼容 API 时取消注释（API_SERVER_KEY 至少 8 位）
+            # - API_SERVER_ENABLED=true
+            # - API_SERVER_HOST=0.0.0.0
+            # - API_SERVER_KEY=${API_SERVER_KEY}
